@@ -7,7 +7,11 @@ Si cierras los ojos durante un segundo y medio frente a la cámara, la computado
 
 > Es una demostración para aprender, no un equipo de seguridad. Puede fallar con lentes oscuros, poca luz o la cara de perfil. La imagen de la cara se procesa en tu computadora: no se graba ni se envía.
 
-## Instalación rápida en Windows
+## Atajo en Windows
+
+Si ya preparaste tu computadora con el [preparador](https://ollerenac-uni.github.io/vision-por-computadora/) (se hace una sola vez y sirve para todos los experimentos), descarga el [ZIP del proyecto](https://github.com/ollerenac-uni/detector-somnolencia/archive/refs/heads/main.zip), extráelo y haz doble clic en `correr.bat`.
+
+## Instalación paso a paso en Windows
 
 Necesitas Windows 10 u 11, cámara web y parlantes.
 
