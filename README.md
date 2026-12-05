@@ -1,0 +1,95 @@
+# Detector de somnolencia con la cámara
+
+Si cierras los ojos durante un segundo y medio frente a la cámara, la computadora muestra una alerta y dice «despierta». Un parpadeo normal no la activa.
+
+- Clase paso a paso: https://ollerenac-uni.github.io/detector-somnolencia/
+- Diapositivas: https://ollerenac-uni.github.io/detector-somnolencia/slides/
+
+> Es una demostración para aprender, no un equipo de seguridad. Puede fallar con lentes oscuros, poca luz o la cara de perfil. La imagen de la cara se procesa en tu computadora: no se graba ni se envía.
+
+## Instalación rápida en Windows
+
+Necesitas Windows 10 u 11, cámara web y parlantes.
+
+1. Instala [Python 3.12](https://www.python.org/downloads/windows/). En el instalador, marca **Add python.exe to PATH**.
+2. Descarga el [ZIP del proyecto](https://github.com/ollerenac-uni/detector-somnolencia/archive/refs/heads/main.zip) y extráelo.
+3. Entra a la carpeta extraída, escribe `cmd` en la barra de dirección y presiona Enter.
+4. Copia y pega estos tres comandos, uno por uno:
+
+```bat
+python -m venv .venv
+```
+
+```bat
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+```bat
+.venv\Scripts\python somnolencia.py
+```
+
+El segundo comando descarga las herramientas y puede tardar unos minutos. El tercero abre la ventana con la cámara:
+
+1. Mira la cámara con los ojos abiertos durante dos segundos, mientras dice **Calibrando**.
+2. Cuando diga **Despierto**, cierra los ojos. A los 1,5 segundos muestra **ALERTA** y dice «despierta».
+3. Para salir, presiona `q` sobre la ventana.
+
+Las siguientes veces solo hace falta el tercer comando.
+
+## Instalación rápida en Linux
+
+Necesitas Python 3.10 o superior, `git` y, para la voz, `speech-dispatcher` (el comando `spd-say`).
+
+```bash
+git clone https://github.com/ollerenac-uni/detector-somnolencia.git
+cd detector-somnolencia
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python somnolencia.py
+```
+
+## Opciones
+
+Se agregan al final del comando que corre la aplicación.
+
+| Opción | Qué hace |
+|---|---|
+| `--segundos 3` | Espera tres segundos con los ojos cerrados antes de alertar. |
+| `--umbral 0.2` | Usa un límite fijo en vez de calibrar. |
+| `--camera 1` | Usa otra cámara, si hay más de una. |
+| `--mute` | Muestra la alerta sin voz. |
+
+## Si algo no funciona
+
+| Lo que ves | Qué hacer |
+|---|---|
+| `python` no se reconoce como comando | Faltó marcar **Add python.exe to PATH**. Abre de nuevo el instalador de Python, elige *Modify* y márcalo. Cierra la terminal y ábrela otra vez. |
+| No se pudo abrir la cámara | Cierra Zoom, Meet o Teams. Si tienes dos cámaras, prueba con `--camera 1`. |
+| Dice "Sin rostro" | Acércate, mejora la luz y mira de frente a la cámara. |
+| Alerta con los ojos abiertos | La calibración salió mal. Cierra y vuelve a abrir mirando la cámara con los ojos bien abiertos. |
+| Se ve la alerta pero no se escucha | Revisa el volumen y el parlante seleccionado. |
+| En Windows habla con acento inglés | Agrega una voz en español en Configuración → Hora e idioma → Voz. |
+| Error con "DLL load failed" | Instala *Microsoft Visual C++ Redistributable* y vuelve a intentar. |
+
+## Cómo funciona, en corto
+
+1. **Ver:** OpenCV toma una foto de la cámara.
+2. **Ubicar:** MediaPipe encuentra la cara y devuelve 478 puntos.
+3. **Medir:** con 4 puntos por ojo se divide el alto del ojo entre su ancho. Abierto da cerca de 0,3; cerrado, cerca de 0,1.
+4. **Avisar:** si la medida sigue por debajo del límite durante 1,5 segundos, suena la alerta.
+
+Al empezar, la aplicación calibra durante dos segundos: mide tu apertura normal y fija el límite en el 60 % de ese valor.
+
+## Qué hay en el repositorio
+
+| Archivo | Para qué sirve |
+|---|---|
+| `somnolencia.py` | La aplicación. |
+| `requirements.txt` | Las herramientas que se instalan (MediaPipe y, con ella, OpenCV). |
+| `models/face_landmarker.task` | El modelo de Google que ubica los puntos de la cara. |
+| `index.html` | La página de la clase. |
+| `slides/` | Las diapositivas. |
+
+## Estado de las pruebas
+
+La aplicación fue probada en Ubuntu 22.04 con Python 3.10. La instalación en Windows sigue los paquetes publicados para Windows, pero todavía no fue probada en una computadora con Windows.

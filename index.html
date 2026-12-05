@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detector de somnolencia con la cámara</title>
+<meta name="description" content="Clase para principiantes: una aplicación que detecta con la cámara cuando cierras los ojos demasiado tiempo y te avisa en voz alta.">
+<style>
+  :root {
+    --fondo: #fbfaf7; --texto: #1f2328; --suave: #5b6470; --linea: #dedbd3;
+    --acento: #0b6e4f; --acento-claro: #e3f3ec; --codigo: #f1efe9; --aviso: #fff4d6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--texto);
+    font: 18px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+  header { padding: 56px 0 8px; }
+  h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 1.5rem; margin: 56px 0 12px; padding-top: 20px; border-top: 2px solid var(--linea); }
+  h3 { font-size: 1.1rem; margin: 28px 0 6px; }
+  p.entrada { font-size: 1.15rem; color: var(--suave); margin: 0 0 20px; }
+  a { color: var(--acento); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+  nav a {
+    text-decoration: none; background: var(--acento-claro); padding: 6px 14px;
+    border-radius: 999px; font-size: 0.95rem;
+  }
+  a.boton {
+    display: inline-block; background: var(--acento); color: #fff; text-decoration: none;
+    font-weight: 600; padding: 12px 22px; border-radius: 10px;
+  }
+  a.boton:hover, a.boton:focus { background: #095a41; }
+  code { background: var(--codigo); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre {
+    background: #1f2328; color: #f3f1ea; padding: 14px 16px; border-radius: 8px;
+    overflow-x: auto; font-size: 0.92rem; line-height: 1.5; margin: 10px 0 16px;
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; padding: 0; list-style: none; }
+  .pasos li { background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 14px 12px; font-size: 0.95rem; line-height: 1.4; }
+  .pasos b { display: block; color: var(--acento); margin-bottom: 4px; }
+  ol.guia { padding-left: 0; list-style: none; counter-reset: paso; }
+  ol.guia > li { counter-increment: paso; position: relative; padding: 0 0 8px 52px; margin-bottom: 18px; }
+  ol.guia > li::before {
+    content: counter(paso); position: absolute; left: 0; top: 0; width: 36px; height: 36px;
+    border-radius: 50%; background: var(--acento); color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.guia > li > strong:first-child { display: block; font-size: 1.08rem; }
+  .aviso { background: var(--aviso); border-left: 4px solid #d9a400; padding: 12px 16px; border-radius: 6px; margin: 16px 0; }
+  .figura { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin: 20px 0; }
+  .figura svg { flex: 0 0 300px; max-width: 100%; background: #fff; border: 1px solid var(--linea); border-radius: 10px; }
+  .figura div { flex: 1 1 280px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { color: var(--suave); font-weight: 600; }
+  .tarjetas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+  .tarjetas div { background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 14px 16px; font-size: 0.97rem; line-height: 1.5; }
+  .tarjetas b { display: block; margin-bottom: 2px; }
+  footer { margin-top: 64px; color: var(--suave); font-size: 0.9rem; border-top: 1px solid var(--linea); padding-top: 16px; }
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .pasos { grid-template-columns: repeat(2, 1fr); }
+    .tarjetas { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Detector de somnolencia</h1>
+  <p class="entrada">Si cierras los ojos demasiado tiempo frente a la cámara, la computadora te avisa en voz alta. En esta clase vas a entender cómo funciona, instalarlo en Windows y hacerlo correr.</p>
+  <p><a class="boton" href="slides/" target="_blank" rel="noopener">Ver las diapositivas de la clase</a></p>
+  <nav>
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#instalar">Instalar en Windows</a>
+    <a href="#correr">Cómo correrlo</a>
+    <a href="#aplicaciones">Qué más se puede hacer</a>
+  </nav>
+</header>
+
+<section id="que-hace">
+  <h2>Qué hace la aplicación</h2>
+  <p>La aplicación mira por la cámara, encuentra tu cara y mide qué tan abiertos tienes los ojos. Si los mantienes cerrados durante un segundo y medio, muestra una alerta en rojo y dice <em>«despierta»</em>. La repite hasta que los abras.</p>
+  <p>Un parpadeo normal no activa nada: dura muy poco. La aplicación solo lo cuenta y muestra cuántos llevas.</p>
+  <div class="aviso"><strong>Es una demostración para aprender, no un equipo de seguridad.</strong> Puede fallar con lentes oscuros, poca luz o la cara de perfil. Si tienes sueño al manejar, lo correcto es detenerse a descansar.</div>
+  <p>La imagen de tu cara no sale de tu computadora: no se graba ni se envía a ningún lado.</p>
+</section>
+
+<section id="como-funciona">
+  <h2>Cómo funciona</h2>
+  <p>La aplicación repite cuatro pasos unas quince veces por segundo:</p>
+  <ol class="pasos">
+    <li><b>1. Ver</b>Toma una imagen de la cámara.</li>
+    <li><b>2. Ubicar</b>Encuentra la cara y marca 478 puntos sobre ella.</li>
+    <li><b>3. Medir</b>Calcula qué tan abiertos están los ojos.</li>
+    <li><b>4. Avisar</b>Si llevan mucho tiempo cerrados, da la alerta.</li>
+  </ol>
+
+  <h3>Paso 1: ver</h3>
+  <p>Un video es una serie de fotos seguidas. La aplicación le pide a la cámara una foto tras otra usando <strong>OpenCV</strong>, una herramienta para trabajar con imágenes.</p>
+
+  <h3>Paso 2: ubicar la cara</h3>
+  <p>Esta es la parte “inteligente”. Para la computadora una foto es solo una tabla enorme de números; en ningún lugar dice “ojo”. Usamos <strong>MediaPipe</strong>, una herramienta gratuita de Google que ya fue entrenada con miles de fotos de caras. Nadie le escribió reglas: aprendió de ejemplos. Nosotros solo le damos la imagen y ella nos devuelve la posición de 478 puntos repartidos por toda la cara.</p>
+  <p>De esos 478 puntos usamos solo <strong>8</strong>: en cada ojo, las dos esquinas y el centro de cada párpado.</p>
+
+  <h3>Paso 3: medir los ojos</h3>
+  <p>Con los cuatro puntos de un ojo se miden dos distancias: el <strong>alto</strong> (de párpado a párpado) y el <strong>ancho</strong> (de esquina a esquina). Luego se divide el alto entre el ancho.</p>
+  <div class="figura">
+    <svg viewBox="0 0 400 240" role="img" aria-label="Ojo abierto con sus cuatro puntos"><path d="M40 120 Q200 10 360 120 Q200 230 40 120 Z" fill="#fff" stroke="#1f2328" stroke-width="4"/><circle cx="200" cy="120" r="44" fill="#5b6470"/><circle cx="200" cy="120" r="18" fill="#1f2328"/><path d="M40 120 L360 120" stroke="#0b6e4f" stroke-width="5" stroke-dasharray="14 10"/><path d="M200 65 L200 175" stroke="#b84a14" stroke-width="7" stroke-linecap="round"/><circle cx="40" cy="120" r="11" fill="#0b6e4f"/><circle cx="360" cy="120" r="11" fill="#0b6e4f"/><circle cx="200" cy="65" r="11" fill="#b84a14"/><circle cx="200" cy="175" r="11" fill="#b84a14"/></svg>
+    <div><p><strong>Ojo abierto:</strong> el alto es más o menos un tercio del ancho. La división da cerca de <strong>0,3</strong>.</p></div>
+  </div>
+  <div class="figura">
+    <svg viewBox="0 0 400 240" role="img" aria-label="Ojo cerrado con poco alto"><path d="M40 120 Q200 96 360 120 Q200 160 40 120 Z" fill="#e9e6dc" stroke="#1f2328" stroke-width="4"/><path d="M40 120 L360 120" stroke="#0b6e4f" stroke-width="5" stroke-dasharray="14 10"/><path d="M200 108 L200 140" stroke="#b84a14" stroke-width="7" stroke-linecap="round"/><circle cx="40" cy="120" r="11" fill="#0b6e4f"/><circle cx="360" cy="120" r="11" fill="#0b6e4f"/><circle cx="200" cy="108" r="11" fill="#b84a14"/><circle cx="200" cy="140" r="11" fill="#b84a14"/></svg>
+    <div><p><strong>Ojo cerrado:</strong> casi no hay alto. La división da cerca de <strong>0,1</strong>.</p></div>
+  </div>
+  <p>Se divide para que el resultado no cambie cuando te acercas o te alejas de la cámara: el ojo se ve más grande o más chico, pero la proporción es la misma.</p>
+  <p>En el programa, esa medida se ve así:</p>
+<pre><code>apertura = alto_del_ojo / ancho_del_ojo
+if apertura &lt; limite:          # ojo cerrado
+    ...</code></pre>
+
+  <h3>La calibración</h3>
+  <p>No todos tenemos los ojos igual de abiertos, y los lentes también cambian la medida. Por eso, al empezar, la aplicación te pide mirar la cámara durante <strong>dos segundos</strong> y mide tu apertura normal. Después considera “cerrado” todo lo que baje del 60&nbsp;% de ese valor. Por ejemplo, si tu apertura normal es 0,29, tu límite queda en 0,17.</p>
+
+  <h3>Paso 4: avisar</h3>
+  <p>Todos cerramos los ojos al parpadear, pero dura una fracción de segundo. Lo que distingue un parpadeo del sueño es el <strong>tiempo</strong>. La aplicación lleva un cronómetro: empieza cuando cierras los ojos y vuelve a cero cuando los abres. Si el cronómetro llega a un segundo y medio, lanza la alerta y la repite cada dos segundos.</p>
+  <p>Para la voz usa la que ya trae tu computadora, así que no hay que instalar nada extra.</p>
+</section>
+
+<section id="instalar">
+  <h2>Instalar en Windows</h2>
+  <p>Necesitas una computadora con Windows 10 u 11, cámara web, parlantes o audífonos, e internet para las descargas. La instalación se hace una sola vez. Si ya instalaste Python para otra clase, empieza en el paso 2.</p>
+
+  <ol class="guia">
+    <li><strong>Instala Python</strong>
+      Entra a <a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a> y descarga el instalador de Python 3.12 para Windows de 64 bits.
+      <div class="aviso">Al abrir el instalador, <strong>marca la casilla “Add python.exe to PATH”</strong> antes de presionar “Install Now”. Si no la marcas, los siguientes pasos no van a funcionar.</div>
+    </li>
+    <li><strong>Descarga la aplicación</strong>
+      Descarga el archivo <a href="https://github.com/ollerenac-uni/detector-somnolencia/archive/refs/heads/main.zip">detector-somnolencia (ZIP)</a>. Luego haz clic derecho sobre el archivo descargado, elige “Extraer todo…” y guarda la carpeta en un lugar fácil de encontrar, por ejemplo el Escritorio.
+    </li>
+    <li><strong>Abre una terminal dentro de la carpeta</strong>
+      Entra a la carpeta extraída hasta ver el archivo <code>somnolencia.py</code>. Haz clic en la barra de dirección de la ventana, escribe <code>cmd</code> y presiona Enter. Se abre una ventana negra: esa es la terminal.
+    </li>
+    <li><strong>Crea un espacio propio para la aplicación</strong>
+      Copia este comando, pégalo en la terminal y presiona Enter.
+<pre><code>python -m venv .venv</code></pre>
+    </li>
+    <li><strong>Instala las herramientas</strong>
+      Este comando descarga MediaPipe y OpenCV. Puede tardar varios minutos; espera hasta que la terminal vuelva a dejarte escribir.
+<pre><code>.venv\Scripts\python -m pip install -r requirements.txt</code></pre>
+    </li>
+  </ol>
+</section>
+
+<section id="correr">
+  <h2>Cómo correrlo</h2>
+  <p>Con la terminal abierta dentro de la carpeta, escribe:</p>
+<pre><code>.venv\Scripts\python somnolencia.py</code></pre>
+  <p>Se abre una ventana con el video de tu cámara. Ahora:</p>
+  <ul>
+    <li>Mira la cámara con los ojos abiertos mientras dice <strong>Calibrando</strong> (dos segundos).</li>
+    <li>Cuando diga <strong>Despierto</strong>, ya está vigilando. Abajo verás el contador de parpadeos.</li>
+    <li>Cierra los ojos: cuenta el tiempo y, al llegar a un segundo y medio, muestra <strong>ALERTA</strong> con un marco rojo y dice «despierta».</li>
+    <li>Para salir, haz clic en la ventana del video y presiona la tecla <code>q</code>.</li>
+  </ul>
+
+  <h3>Consejos para que funcione bien</h3>
+  <ul>
+    <li>Busca buena luz de frente, no detrás de ti.</li>
+    <li>Mantén la cara completa en la imagen y mira hacia la cámara.</li>
+    <li>Si calibraste con los ojos entrecerrados o mirando hacia abajo, cierra y vuelve a abrir la aplicación.</li>
+  </ul>
+
+  <h3>Opciones</h3>
+  <table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>--segundos 3</code></td><td>Espera tres segundos con los ojos cerrados antes de alertar.</td></tr>
+    <tr><td><code>--umbral 0.2</code></td><td>Usa un límite fijo en vez de calibrar.</td></tr>
+    <tr><td><code>--camera 1</code></td><td>Usa otra cámara, si tienes más de una.</td></tr>
+    <tr><td><code>--mute</code></td><td>Muestra la alerta sin voz.</td></tr>
+  </table>
+  <p>Por ejemplo: <code>.venv\Scripts\python somnolencia.py --segundos 3</code></p>
+
+  <h3>Si algo no funciona</h3>
+  <table>
+    <tr><th>Lo que ves</th><th>Qué hacer</th></tr>
+    <tr><td>“python no se reconoce como un comando…”</td><td>Faltó marcar “Add python.exe to PATH”. Vuelve a abrir el instalador de Python, elige “Modify” y marca esa opción. Luego cierra la terminal y ábrela de nuevo.</td></tr>
+    <tr><td>“No se pudo abrir la cámara”</td><td>Cierra otros programas que usen la cámara (Zoom, Meet, Teams). Si tienes dos cámaras, prueba con <code>--camera 1</code>.</td></tr>
+    <tr><td>Dice “Sin rostro”</td><td>Acércate, mejora la luz y mira de frente a la cámara.</td></tr>
+    <tr><td>Alerta aunque tengas los ojos abiertos</td><td>La calibración salió mal. Cierra la aplicación y ábrela de nuevo mirando la cámara con los ojos bien abiertos.</td></tr>
+    <tr><td>Se ve la alerta pero no se escucha</td><td>Revisa el volumen y que el parlante correcto esté seleccionado.</td></tr>
+    <tr><td>Habla con acento inglés</td><td>Tu Windows no tiene una voz en español. Agrégala en Configuración → Hora e idioma → Voz.</td></tr>
+    <tr><td>Error que menciona “DLL load failed”</td><td>Instala “Microsoft Visual C++ Redistributable” desde la página de Microsoft y vuelve a intentarlo.</td></tr>
+  </table>
+</section>
+
+<section id="aplicaciones">
+  <h2>Qué más se puede hacer con esto</h2>
+  <p>Una vez que la computadora sabe dónde está cada punto de la cara, cambiar lo que hace con esa información es relativamente fácil. Estas ideas nacen de la misma base:</p>
+  <div class="tarjetas">
+    <div><b>Conductores</b>Alertar a choferes de buses y camiones cuando empiezan a dormirse.</div>
+    <div><b>Maquinaria</b>Vigilar a operadores de grúas o equipos pesados en turnos largos.</div>
+    <div><b>Turnos de noche</b>Avisar si el personal de guardia se queda dormido.</div>
+    <div><b>Fatiga visual</b>Contar parpadeos frente a la pantalla y recordar descansar la vista.</div>
+    <div><b>Bostezos</b>Medir la boca igual que el ojo: alto entre ancho.</div>
+    <div><b>Mirada</b>Saber si la persona mira la pista o el celular.</div>
+    <div><b>Accesibilidad</b>Manejar la computadora con parpadeos, para quien no puede usar las manos.</div>
+    <div><b>Cabeceo</b>Detectar cuando la cabeza se cae hacia adelante.</div>
+  </div>
+
+  <h3>Retos para practicar</h3>
+  <p>Abre <code>somnolencia.py</code> con el Bloc de notas y prueba estos cambios, del más fácil al más difícil:</p>
+  <ol>
+    <li><strong>Cambia el tiempo.</strong> Corre la aplicación con <code>--segundos 0.5</code> y con <code>--segundos 3</code>. ¿Qué cambia? ¿Cuál sirve más para un conductor?</li>
+    <li><strong>Cambia la palabra.</strong> Busca <code>ALERT_WORD</code> y reemplaza “despierta” por otra frase.</li>
+    <li><strong>Cambia la sensibilidad.</strong> Busca <code>CLOSED_FRACTION</code> y prueba con 0.5 y con 0.8. ¿Cuándo da falsas alarmas?</li>
+    <li><strong>Piensa una regla nueva.</strong> ¿Qué puntos de la cara medirías para detectar un bostezo?</li>
+  </ol>
+</section>
+
+<footer>
+  <p>El código está en <a href="https://github.com/ollerenac-uni/detector-somnolencia">github.com/ollerenac-uni/detector-somnolencia</a>. Usa <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker">MediaPipe Face Landmarker</a> de Google y <a href="https://opencv.org/">OpenCV</a>.</p>
+</footer>
+
+</main>
+</body>
+</html>
