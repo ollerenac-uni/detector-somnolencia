@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de laboratorios · Detector de somnolencia</title>
+<style>
+  :root { --fondo:#fbfaf7; --texto:#1f2328; --suave:#5b6470; --linea:#cfcbc0; --acento:#0b6e4f; --acento-claro:#e3f3ec; --codigo:#f1efe9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font:17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:800px; margin:0 auto; padding:0 20px 80px; }
+  .logos { display:block; width:330px; max-width:70%; margin:28px 0 8px auto; }
+  h1 { font-size:2rem; line-height:1.2; margin:12px 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 4px; padding-top:18px; border-top:2px solid var(--linea); }
+  h3 { font-size:1.05rem; margin:22px 0 6px; color:var(--acento); }
+  p.entrada { font-size:1.1rem; color:var(--suave); margin:0 0 16px; }
+  p.meta { color:var(--suave); margin:0 0 12px; font-size:0.95rem; }
+  a { color:var(--acento); }
+  .botones { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+  a.boton { display:inline-block; background:var(--acento); color:#fff; text-decoration:none; font-weight:600; padding:10px 18px; border-radius:10px; }
+  a.boton.claro { background:var(--acento-claro); color:var(--acento); }
+  code { background:var(--codigo); padding:2px 6px; border-radius:4px; font-size:0.9em; }
+  kbd { border:1px solid #bbb; border-bottom-width:2px; border-radius:4px; padding:0 6px; font:0.85em ui-monospace, Consolas, monospace; background:#fff; }
+  ol, ul { padding-left:1.5em; } li { margin:4px 0; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:0.95rem; }
+  th, td { text-align:left; padding:7px 10px; border:1px solid var(--linea); vertical-align:top; }
+  th { background:var(--codigo); font-weight:600; }
+  table.registro td { height:2.2em; }
+  .indice a { display:block; padding:3px 0; }
+  footer { margin-top:56px; color:var(--suave); font-size:0.9rem; border-top:1px solid var(--linea); padding-top:14px; }
+  @page { size:A4; margin:16mm 15mm; }
+  @media print {
+    body { background:#fff; font-size:11.5pt; }
+    main { max-width:none; padding:0; }
+    .botones { display:none; }
+    section.lab { break-before:page; }
+    h2 { margin-top:0; border-top:none; padding-top:0; }
+    h3, tr { break-inside:avoid; } h3 { break-after:avoid; }
+    a { color:inherit; text-decoration:none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<img class="logos" src="slides/plantilla-logos.png" alt="Logos de la Universidad Nacional de Ingeniería, CAFED y Gobierno Regional del Callao">
+<header>
+  <h1>Guía de laboratorios · Detector de somnolencia</h1>
+  <p class="entrada">La guía lleva paso a paso por 4 laboratorios con la aplicación que avisa cuando los ojos siguen cerrados demasiado tiempo.</p>
+  <div class="botones">
+    <a class="boton" href="guia-laboratorios.pdf">Descargar en PDF</a>
+    <a class="boton claro" href="./">Volver a la clase</a>
+    <a class="boton claro" href="slides/">Diapositivas</a>
+  </div>
+</header>
+
+<section>
+  <h2>Cómo usar esta guía</h2>
+  <ul>
+    <li>Cada laboratorio tiene cinco partes: <strong>Objetivo</strong>, <strong>Qué se usa</strong>, <strong>Pasos</strong>, <strong>Prueba</strong> y <strong>Si algo falla</strong>.</li>
+    <li>Los pasos se hacen en orden. Cada paso es una acción.</li>
+    <li>Los nombres de botones, teclas y textos de la pantalla aparecen en negrita o en recuadro, tal como se ven.</li>
+    <li>La explicación de cómo funciona la aplicación está en <a href="https://ollerenac-uni.github.io/detector-somnolencia/">la clase</a> y en las <a href="https://ollerenac-uni.github.io/detector-somnolencia/slides/">diapositivas</a>.</li>
+    <li>Las tablas de cada <strong>Prueba</strong> son para llenar a mano. Conviene imprimir la guía o descargarla en PDF.</li>
+  </ul>
+
+  <h3>Antes de empezar</h3>
+  <ol>
+    <li>Preparar la computadora, una sola vez, con el <a href="https://ollerenac-uni.github.io/vision-por-computadora/">preparador</a>.</li>
+    <li>Descargar el <a href="https://github.com/ollerenac-uni/detector-somnolencia/archive/refs/heads/main.zip">ZIP del experimento</a> y extraerlo en el Escritorio.</li>
+    <li>Revisar que la cámara y el sonido de la computadora funcionen.</li>
+  </ol>
+
+  <h3>Los laboratorios</h3>
+  <div class="indice"><a href="#lab1">Laboratorio 1 · Primera alerta</a><a href="#lab2">Laboratorio 2 · Parpadeo o sueño</a><a href="#lab3">Laboratorio 3 · La medida y la calibración</a><a href="#lab4">Laboratorio 4 · Ajustar el detector</a></div>
+</section>
+
+<section class="lab" id="lab1">
+  <h2>Laboratorio 1 · Primera alerta</h2>
+  <p class="meta">Tiempo aproximado: 15 minutos</p>
+  <p><strong>Objetivo:</strong> correr la aplicación, calibrarla y provocar la alerta.</p>
+  <h3>Qué se usa</h3>
+  <ul><li>Computadora con Windows ya preparada con el <a href="https://ollerenac-uni.github.io/vision-por-computadora/">preparador</a> (paso 0).</li><li>Carpeta del experimento, extraída del ZIP.</li><li>Parlantes o audífonos.</li></ul>
+  <h3>Pasos</h3>
+  <ol><li>Abrir la carpeta del experimento.</li><li>Sentarse de frente a la cámara, con buena luz en la cara.</li><li>Doble clic en <code>correr.bat</code>.</li><li>Mientras la pantalla dice <strong>Calibrando</strong>, mirar la cámara con los ojos abiertos. Dura dos segundos.</li><li>Esperar a que diga <strong>Despierto</strong>.</li><li>Cerrar los ojos y contar mentalmente hasta tres.</li><li>Abrir los ojos al escuchar «despierta» o al terminar de contar.</li><li>Repetir tres veces y anotar.</li><li>Salir con <kbd>q</kbd>.</li></ol>
+  <h3>Prueba</h3>
+  <p>Llenar la tabla. El laboratorio está logrado si alertó en los tres intentos.</p><table class="registro"><tr><th>Intento</th><th>¿Mostró ALERTA?</th><th>¿Dijo «despierta»?</th></tr><tr><td>1</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td></tr><tr><td>3</td><td></td><td></td></tr></table>
+  <h3>Si algo falla</h3>
+  <table><tr><th>Lo que pasa</th><th>Qué hacer</th></tr><tr><td>Dice «No se pudo abrir la cámara»</td><td>Cerrar Zoom, Meet o Teams. Con dos cámaras, abrir la terminal y escribir <code>correr --camera 1</code>.</td></tr><tr><td>Dice «Sin rostro»</td><td>Acercarse, mejorar la luz y mirar de frente.</td></tr><tr><td>Alerta con los ojos abiertos</td><td>La calibración salió mal. Salir con <kbd>q</kbd> y abrir de nuevo mirando la cámara con los ojos bien abiertos.</td></tr><tr><td>Muestra ALERTA pero no se escucha</td><td>Revisar el volumen y el parlante seleccionado en Windows.</td></tr></table>
+</section>
+<section class="lab" id="lab2">
+  <h2>Laboratorio 2 · Parpadeo o sueño</h2>
+  <p class="meta">Tiempo aproximado: 15 minutos</p>
+  <p><strong>Objetivo:</strong> comprobar que un parpadeo no activa la alerta y encontrar cuánto tiempo hace falta.</p>
+  <h3>Qué se usa</h3>
+  <ul><li>Computadora con Windows ya preparada con el <a href="https://ollerenac-uni.github.io/vision-por-computadora/">preparador</a> (paso 0).</li><li>La aplicación abierta y calibrada.</li><li>Un compañero con un cronómetro (el del celular sirve).</li></ul>
+  <h3>Pasos</h3>
+  <ol><li>Abrir la aplicación con <code>correr.bat</code> y calibrar.</li><li>Anotar el número que muestra <strong>Parpadeos</strong>, abajo en la pantalla.</li><li>Parpadear diez veces, a ritmo normal.</li><li>Anotar el nuevo número de parpadeos y si hubo alerta.</li><li>Cerrar los ojos mientras el compañero cronometra <strong>1 segundo</strong> y avisa. Anotar si hubo alerta.</li><li>Repetir con <strong>2 segundos</strong> y con <strong>3 segundos</strong>.</li></ol>
+  <h3>Prueba</h3>
+  <p>Llenar las dos tablas.</p><table class="registro"><tr><th>Parpadeos antes</th><th>Parpadeos después</th><th>Parpadeos que contó</th><th>¿Hubo alerta?</th></tr><tr><td></td><td></td><td></td><td></td></tr></table><table class="registro"><tr><th>Ojos cerrados durante</th><th>¿Hubo alerta?</th></tr><tr><td>1 segundo</td><td></td></tr><tr><td>2 segundos</td><td></td></tr><tr><td>3 segundos</td><td></td></tr></table><p><strong>Para conversar:</strong> ¿contó los diez parpadeos? Si contó menos, ¿por qué puede perderse alguno? (Pista: la aplicación mira unas quince fotos por segundo.)</p>
+  <h3>Si algo falla</h3>
+  <table><tr><th>Lo que pasa</th><th>Qué hacer</th></tr><tr><td>Cuenta muchos menos parpadeos de los que se hicieron</td><td>Parpadear un poco más lento y revisar la luz. Un parpadeo muy rápido puede caer entre dos fotos.</td></tr><tr><td>Alerta con 1 segundo</td><td>Revisar el cronómetro: el límite es 1,5 segundos. Si se repite, la calibración quedó mal: reiniciar.</td></tr></table>
+</section>
+<section class="lab" id="lab3">
+  <h2>Laboratorio 3 · La medida y la calibración</h2>
+  <p class="meta">Tiempo aproximado: 20 minutos</p>
+  <p><strong>Objetivo:</strong> leer en pantalla la apertura de los ojos y entender para qué sirve calibrar.</p>
+  <h3>Qué se usa</h3>
+  <ul><li>Computadora con Windows ya preparada con el <a href="https://ollerenac-uni.github.io/vision-por-computadora/">preparador</a> (paso 0).</li><li>La aplicación abierta.</li><li>Si alguien usa lentes, mejor: se compara con y sin ellos.</li></ul>
+  <h3>Pasos</h3>
+  <ol><li>Abrir la aplicación con <code>correr.bat</code> y calibrar.</li><li>Leer abajo en la pantalla los valores <strong>Apertura</strong> y <strong>Limite</strong>.</li><li>Anotar la apertura con los ojos bien abiertos, entrecerrados y cerrados (un compañero lee el número).</li><li>Anotar el valor de <strong>Limite</strong>.</li><li>Cambiar de persona: salir con <kbd>q</kbd>, abrir de nuevo y repetir con el compañero.</li><li>Calibrar mal a propósito:<ol type="a"><li>salir y abrir de nuevo;</li><li>durante <strong>Calibrando</strong>, mantener los ojos entrecerrados;</li><li>abrir los ojos normalmente y luego cerrarlos tres segundos;</li><li>anotar el nuevo límite y lo que pasó.</li></ol></li></ol>
+  <h3>Prueba</h3>
+  <p>Llenar la tabla con dos personas.</p><table class="registro"><tr><th></th><th>Persona 1</th><th>Persona 2</th></tr><tr><td>Apertura, ojos abiertos</td><td></td><td></td></tr><tr><td>Apertura, entrecerrados</td><td></td><td></td></tr><tr><td>Apertura, cerrados</td><td></td><td></td></tr><tr><td>Límite calculado</td><td></td><td></td></tr><tr><td>Límite al calibrar mal</td><td></td><td></td></tr></table><p>Comprobar con la calculadora: el límite debe ser cerca del 60&nbsp;% de la apertura con ojos abiertos.</p><p><strong>Para conversar:</strong> ¿por qué no sirve un mismo límite para todas las personas? ¿Qué pasó al calibrar mal?</p>
+  <h3>Si algo falla</h3>
+  <table><tr><th>Lo que pasa</th><th>Qué hacer</th></tr><tr><td>Los números cambian muy rápido para leerlos</td><td>Quedarse quieto unos segundos; el compañero lee y anota.</td></tr><tr><td>No aparece el valor Limite</td><td>Todavía está calibrando o no ve el rostro. Mirar de frente a la cámara.</td></tr></table>
+</section>
+<section class="lab" id="lab4">
+  <h2>Laboratorio 4 · Ajustar el detector</h2>
+  <p class="meta">Tiempo aproximado: 20 minutos</p>
+  <p><strong>Objetivo:</strong> cambiar el tiempo de espera y la palabra de la alerta, y decidir qué ajuste conviene.</p>
+  <h3>Qué se usa</h3>
+  <ul><li>Computadora con Windows ya preparada con el <a href="https://ollerenac-uni.github.io/vision-por-computadora/">preparador</a> (paso 0).</li><li>Una terminal abierta en la carpeta del experimento.</li><li>Bloc de notas de Windows.</li></ul>
+  <h3>Pasos</h3>
+  <ol><li>Abrir una terminal en la carpeta: clic en la barra de dirección de la ventana, escribir <code>cmd</code> y presionar Enter.</li><li>Escribir <code>correr --segundos 0.5</code> y presionar Enter. Calibrar y usar la computadora normalmente durante un minuto. Anotar cuántas alertas falsas hubo.</li><li>Salir con <kbd>q</kbd>.</li><li>Escribir <code>correr --segundos 3</code>. Calibrar, cerrar los ojos y anotar cuánto tarda en avisar.</li><li>Salir con <kbd>q</kbd>.</li><li>Clic derecho sobre <code>somnolencia.py</code> → <strong>Abrir con</strong> → <strong>Bloc de notas</strong>.</li><li>Buscar la línea <code>ALERT_WORD = "despierta"</code> y cambiar la palabra por otra frase corta, entre comillas.</li><li>Guardar con <kbd>Ctrl</kbd> + <kbd>G</kbd> y cerrar el Bloc de notas.</li><li>Doble clic en <code>correr.bat</code>, calibrar y cerrar los ojos para escuchar la frase nueva.</li></ol>
+  <h3>Prueba</h3>
+  <p>Llenar la tabla.</p><table class="registro"><tr><th>Ajuste</th><th>Lo que pasó</th><th>¿Para quién serviría?</th></tr><tr><td>0,5 segundos</td><td></td><td></td></tr><tr><td>1,5 segundos (normal)</td><td></td><td></td></tr><tr><td>3 segundos</td><td></td><td></td></tr></table><p><strong>Para conversar:</strong> a 90 km/h un auto avanza 25 metros por segundo. ¿Cuántos metros recorre un conductor con los ojos cerrados antes de la alerta, con cada ajuste?</p>
+  <h3>Si algo falla</h3>
+  <table><tr><th>Lo que pasa</th><th>Qué hacer</th></tr><tr><td>La terminal dice que no reconoce <code>correr</code></td><td>La terminal no está en la carpeta del experimento. Abrirla desde la barra de dirección de la carpeta correcta.</td></tr><tr><td>Al abrir, la ventana negra aparece y se cierra, o muestra un error</td><td>Se borró una comilla, una coma o un corchete al editar. Volver a extraer el ZIP para recuperar el archivo original y repetir el cambio con cuidado.</td></tr></table>
+</section>
+
+<section class="lab">
+  <h2>Preguntas de cierre</h2>
+  <p>Para conversar con todo el salón al terminar los laboratorios.</p>
+  <ol><li>¿Qué hace el modelo y qué hacen nuestras reglas en esta aplicación?</li><li>¿Por qué esta aplicación no se puede usar como equipo de seguridad en un vehículo?</li><li>La imagen de la cara no sale de la computadora. ¿Por qué es importante decirlo?</li></ol>
+</section>
+
+<footer>
+  <p>Guía de laboratorios de <a href="https://ollerenac-uni.github.io/detector-somnolencia/">Detector de somnolencia</a>. Parte de los experimentos de <a href="https://ollerenac-uni.github.io/vision-por-computadora/">visión por computadora con la cámara</a>.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -4,6 +4,7 @@ Si cierras los ojos durante un segundo y medio frente a la cámara, la computado
 
 - Clase paso a paso: https://ollerenac-uni.github.io/detector-somnolencia/
 - Diapositivas: https://ollerenac-uni.github.io/detector-somnolencia/slides/
+- Guía de laboratorios: https://ollerenac-uni.github.io/detector-somnolencia/guia.html ([PDF](https://ollerenac-uni.github.io/detector-somnolencia/guia-laboratorios.pdf))
 
 > Es una demostración para aprender, no un equipo de seguridad. Puede fallar con lentes oscuros, poca luz o la cara de perfil. La imagen de la cara se procesa en tu computadora: no se graba ni se envía.
 
