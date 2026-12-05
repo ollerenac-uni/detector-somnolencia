@@ -90,6 +90,8 @@ Al empezar, la aplicación calibra durante dos segundos: mide tu apertura normal
 | Archivo | Para qué sirve |
 |---|---|
 | `somnolencia.py` | La aplicación. |
+| `correr.bat` | Abre el experimento con doble clic en Windows. |
+| `probar_camara.bat` | Prueba las cámaras y dice cuál usar si la imagen sale negra o borrosa. |
 | `requirements.txt` | Las herramientas que se instalan (MediaPipe y, con ella, OpenCV). |
 | `models/face_landmarker.task` | El modelo de Google que ubica los puntos de la cara. |
 | `index.html` | La página de la clase. |
